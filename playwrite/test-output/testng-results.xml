@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-01-20T06:38:02 UTC" name="Default suite" finished-at="2026-01-20T06:38:05 UTC" duration-ms="2842">
+    <groups>
+    </groups>
+    <test started-at="2026-01-20T06:38:02 UTC" name="Default test" finished-at="2026-01-20T06:38:05 UTC" duration-ms="2842">
+      <class name="restful_api.dev.Test1">
+        <test-method signature="test1()[pri:0, instance:restful_api.dev.Test1@6e20b53a]" started-at="2026-01-20T06:38:02 UTC" name="test1" finished-at="2026-01-20T06:38:05 UTC" duration-ms="2778" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- test1 -->
+      </class> <!-- restful_api.dev.Test1 -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>

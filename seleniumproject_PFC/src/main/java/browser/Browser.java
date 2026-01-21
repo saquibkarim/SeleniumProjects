@@ -1,0 +1,62 @@
+package browser;
+
+import java.time.Duration;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class Browser {
+	public static WebDriver driver;     // global object deceleration.
+	public static WebDriverWait wait;
+	public static Actions action;
+	public static Select select;
+	
+	public static void openBrowser() throws Exception{
+		try {
+			String choice = Utility.properties("browser");
+			if (choice.equalsIgnoreCase("Chrome"))
+			 driver = new ChromeDriver();
+			 
+			 else if (choice.equalsIgnoreCase("Edge"))
+			 	driver = new EdgeDriver();
+			 	
+			 	else if (choice.equalsIgnoreCase("Firefox"))
+			 		driver = new FirefoxDriver();
+		}
+		catch (Exception e){
+			System.out.println("Browser - openBrowser");
+		}
+		
+	}
+	
+	public static void navigate (String title) throws Exception{
+		try {
+			driver.get(Utility.properties("url"));   // browser url
+			driver.manage().window().maximize();
+			action = new Actions(driver);
+			wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+			wait.until(ExpectedConditions.titleIs(title));
+		}
+		catch(Exception e) {
+			System.out.println("Browser - navigate" + e);
+		}
+	}
+
+	public static void closeBrowser() throws Exception {
+		try{
+			System.out.println("Close Method Run");
+			driver.close();
+		}
+		catch(Exception e) {
+			System.out.println("Browser - Close" + e);
+		}
+	}
+
+}
